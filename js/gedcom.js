@@ -6,6 +6,8 @@ const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', '
 function date(v) {
   const m = v.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})$/);
   if (m && MONTHS[m[2] - 1]) return `${+m[1]} ${MONTHS[m[2] - 1]} ${m[3]}`;
+  const my = v.match(/^(\d{1,2})[./](\d{4})$/);
+  if (my && MONTHS[my[1] - 1]) return `${MONTHS[my[1] - 1]} ${my[2]}`;
   return /^\d{4}$/.test(v) ? v : `(${v})`;
 }
 function long(out, level, tag, text) {

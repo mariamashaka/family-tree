@@ -3,6 +3,7 @@ import { layout, h, avatarSrc, fullName, years, field, toast } from '../ui.js';
 import { parentsOf, childrenOf, partnersOf, siblingsOf, isAncestor } from '../relations.js';
 import { uploader, mediaCard } from '../media-view.js';
 import { t } from '../i18n.js';
+import { dateInput } from '../date-picker.js';
 
 const app = layout();
 const params = new URLSearchParams(location.search);
@@ -33,13 +34,18 @@ function draw() {
 function about() {
   const inputs = {};
   const text = (k, extra = {}) => field(t(k), inputs[k] = h('input', { value: p[k] || '', ...extra }));
+  const date = k => {
+    const d = dateInput(p[k], t('dateHint'));
+    inputs[k] = d.input;
+    return field(t(k), d.el);
+  };
   const sex = h('select', {}, [['', 'unknown'], ['m', 'male'], ['f', 'female']].map(([v, k]) => h('option', { value: v }, t(k))));
   sex.value = p.sex || '';
   const dead = h('input', { type: 'checkbox', checked: !!p.deceased, onchange: () => death.hidden = !dead.checked });
-  const death = h('div', { hidden: !p.deceased }, text('deathDate', { placeholder: t('dateHint') }), text('deathPlace'));
+  const death = h('div', { hidden: !p.deceased }, date('deathDate'), text('deathPlace'));
   return h('div', { className: 'block' },
     text('name'), text('surname'), field(t('sex'), sex),
-    text('birthDate', { placeholder: t('dateHint') }), text('birthPlace'), text('lived'), text('job'),
+    date('birthDate'), text('birthPlace'), text('lived'), text('job'),
     h('label', {}, dead, t('deceased')), death,
     h('button', { className: 'green', onclick: async () => {
       for (const [k, i] of Object.entries(inputs)) p[k] = i.value.trim();

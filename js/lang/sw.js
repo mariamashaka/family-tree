@@ -70,5 +70,31 @@ export default {
  "warn": "Kila kitu kimehifadhiwa kwenye kivinjari hiki tu. Pakua nakala kila baada ya kuingiza mengi.",
  "center": "Onyesha mti kuanzia kwake",
  "branchHint": "Gusa mtu kufungua. − inaficha watoto wake.",
- "born": "alizaliwa"
+ "born": "alizaliwa",
+ "pickDate": "Chagua kwenye kalenda",
+ "yearOnly": "Mwaka tu",
+ "noDate": "Bila tarehe",
+ "months": [
+  "Januari",
+  "Februari",
+  "Machi",
+  "Aprili",
+  "Mei",
+  "Juni",
+  "Julai",
+  "Agosti",
+  "Septemba",
+  "Oktoba",
+  "Novemba",
+  "Desemba"
+ ],
+ "week": [
+  "J3",
+  "J4",
+  "J5",
+  "Alh",
+  "Ij",
+  "J1",
+  "J2"
+ ]
 };

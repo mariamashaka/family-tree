@@ -70,5 +70,31 @@ export default {
  "warn": "Everything is stored only in this browser. Download a backup after each big entry session.",
  "center": "Show tree from this person",
  "branchHint": "Tap a person to open. − hides their children.",
- "born": "b."
+ "born": "b.",
+ "pickDate": "Pick from calendar",
+ "yearOnly": "Year only",
+ "noDate": "No date",
+ "months": [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December"
+ ],
+ "week": [
+  "Mo",
+  "Tu",
+  "We",
+  "Th",
+  "Fr",
+  "Sa",
+  "Su"
+ ]
 };

@@ -29,3 +29,14 @@ button.plain{background:#fff}
 .thumb{width:100%;max-height:320px;object-fit:contain;background:#000}
 .scroll{overflow:auto;height:70vh;background:var(--bg);border:4px solid #000;touch-action:pan-x pan-y}
 .toast{position:fixed;bottom:16px;left:16px;right:16px;background:var(--accent);color:#000;border:3px solid #000;padding:12px;font-weight:700;text-align:center}
+.date-row{display:flex;gap:8px}
+.date-row .cal-open{margin:0;padding:2px 6px;background:#fff}
+.cal-open img{width:40px;height:40px;image-rendering:pixelated;display:block}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:20;display:flex;align-items:center;justify-content:center;padding:10px;overflow:auto}
+.cal{width:100%;max-width:420px;margin:auto}
+.cal-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cal-head button{margin:0 0 8px}
+.grid{display:grid;gap:5px;text-align:center}
+.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g7{grid-template-columns:repeat(7,1fr)}
+.grid button{margin:0;padding:9px 0;box-shadow:none}
+.g3 button{font-size:15px}
