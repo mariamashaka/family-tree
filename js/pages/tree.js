@@ -53,7 +53,7 @@ function draw(center) {
     if (!v) continue;
     const g = s('g', { transform: `translate(${v.x} ${v.y})`, style: 'cursor:pointer' });
     g.append(s('rect', { width: W, height: H, fill: p.id === focus ? '#ffb000' : '#fff6dc', stroke: '#000', 'stroke-width': 4 }));
-    g.append(s('image', { href: avatarSrc(p, media), x: (W - 64) / 2, y: 8, width: 64, height: 64, preserveAspectRatio: 'xMidYMid slice', style: p.avatar ? '' : 'image-rendering:pixelated' }));
+    g.append(s('image', { href: avatarSrc(p, media), x: (W - 64) / 2, y: 8, width: 64, height: 64, preserveAspectRatio: 'xMidYMid slice', style: avatarSrc(p, media).startsWith('img/') ? 'image-rendering:pixelated' : '' }));
     const label = (txt, y, size, bold) => g.append(s('text', { x: W / 2, y, 'text-anchor': 'middle', 'font-size': size, 'font-weight': bold, fill: '#000' }, txt));
     label(cut(p.name || '?', 14), 90, 16, 700);
     label(cut(p.surname, 16), 107, 14, 400);
