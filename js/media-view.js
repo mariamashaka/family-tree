@@ -1,6 +1,7 @@
 import { put, del, get, uid, all } from './db.js';
 import { h, mediaUrl, fullName, field, toast } from './ui.js';
 import { t } from './i18n.js';
+import { crop } from './cropper.js';
 
 async function save(blob, name, personId) {
   await put('media', { id: uid(), blob, type: blob.type, name, caption: '', year: '', people: personId ? [personId] : [], star: false, added: Date.now() });
@@ -55,12 +56,14 @@ export function mediaCard(m, people, person, done) {
     h('button', { className: 'green', onclick: async () => { await update(); toast(t('saved')); } }, t('save')),
     h('button', { className: m.star ? '' : 'plain', onclick: () => update({ star: !m.star }) }, (m.star ? '★ ' : '☆ ') + t('best')),
     person && kind === 'image' && h('button', { className: person.avatar === m.id ? '' : 'plain', onclick: async () => {
-      await put('people', { ...await get('people', person.id), avatar: m.id });
+      const face = await crop(src);
+      if (!face) return;
+      await put('people', { ...await get('people', person.id), avatar: m.id, face });
       done();
-    } }, t(person.avatar === m.id ? 'isAvatar' : 'avatar')),
+    } }, t(person.avatar === m.id ? 'cropAgain' : 'avatar')),
     h('button', { className: 'red', onclick: async () => {
       if (!confirm(t('confirmDelete'))) return;
-      for (const p of await all('people')) if (p.avatar === m.id) await put('people', { ...p, avatar: '' });
+      for (const p of await all('people')) if (p.avatar === m.id) await put('people', { ...p, avatar: '', face: '' });
       await del('media', m.id);
       done();
     } }, t('delete')));

@@ -20,7 +20,7 @@ export function mediaUrl(m) {
 }
 export function avatarSrc(p, media) {
   const m = media.find(x => x.id === p.avatar);
-  return m ? mediaUrl(m) : pixel(p.sex === 'm' ? 'male' : p.sex === 'f' ? 'female' : 'unknown');
+  return m ? p.face || mediaUrl(m) : pixel(p.sex === 'm' ? 'male' : p.sex === 'f' ? 'female' : 'unknown');
 }
 export const fullName = p => [p.name, p.surname].filter(Boolean).join(' ') || '?';
 export const years = p => {

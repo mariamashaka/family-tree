@@ -3,6 +3,8 @@ import { layout, h, avatarSrc, fullName, years, field, toast } from '../ui.js';
 import { parentsOf, childrenOf, partnersOf, siblingsOf, isAncestor } from '../relations.js';
 import { uploader, mediaCard } from '../media-view.js';
 import { t } from '../i18n.js';
+import { crop } from '../cropper.js';
+import { mediaUrl } from '../ui.js';
 import { dateInput } from '../date-picker.js';
 
 const app = layout();
@@ -22,7 +24,12 @@ const byId = i => data.people.find(x => x.id === i);
 function draw() {
   app.replaceChildren(
     h('div', { className: 'block row' },
-      h('img', { className: 'ava', src: avatarSrc(p, data.media), alt: '' }),
+      h('img', { className: 'ava big', src: avatarSrc(p, data.media), alt: '', onclick: async () => {
+        const m = data.media.find(x => x.id === p.avatar);
+        if (!m) { tab = 'media'; draw(); return; }
+        const face = await crop(mediaUrl(m));
+        if (face) { await put('people', { ...p, face }); load(); }
+      } }),
       h('div', {}, h('h2', {}, fullName(p)), years(p)),
       h('a', { className: 'btn', href: `index.html?focus=${id}` }, t('center'))),
     h('div', { className: 'tabs' }, ['about', 'family', 'stories', 'media'].map(k =>
