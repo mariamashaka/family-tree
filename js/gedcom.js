@@ -34,7 +34,7 @@ export function toGedcom({ people, links }) {
   const out = ['0 HEAD', '1 SOUR FAMILYTREE', '1 GEDC', '2 VERS 5.5.1', '2 FORM LINEAGE-LINKED', '1 CHAR UTF-8', '1 SUBM @U1@', '0 @U1@ SUBM', '1 NAME Family Tree'];
   const list = [...fams.values()];
   for (const p of people) {
-    out.push(`0 ${ref.get(p.id)} INDI`, `1 NAME ${p.name || ''} /${p.surname || ''}/`);
+    out.push(`0 ${ref.get(p.id)} INDI`, `1 NAME ${[p.name, p.middle].filter(Boolean).join(' ')} /${p.surname || ''}/`);
     if (p.sex) out.push(`1 SEX ${p.sex.toUpperCase()}`);
     if (p.birthDate || p.birthPlace) {
       out.push('1 BIRT');

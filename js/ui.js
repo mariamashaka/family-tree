@@ -1,4 +1,5 @@
 import { t, lang, setLang } from './i18n.js';
+import { age } from './age.js';
 
 export function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
@@ -22,11 +23,13 @@ export function avatarSrc(p, media) {
   const m = media.find(x => x.id === p.avatar);
   return m ? p.face || mediaUrl(m) : pixel(p.sex === 'm' ? 'male' : p.sex === 'f' ? 'female' : 'unknown');
 }
-export const fullName = p => [p.name, p.surname].filter(Boolean).join(' ') || '?';
+export const fullName = p => [p.name, p.middle, p.surname].filter(Boolean).join(' ') || '?';
 export const years = p => {
   const y = d => (String(d || '').match(/\d{4}/) || [''])[0];
   const a = y(p.birthDate), b = y(p.deathDate);
-  return p.deceased || b ? `${a || '?'} – ${b || '?'}` : a;
+  const span = p.deceased || b ? `${a || '?'} – ${b || '?'}` : a;
+  const n = age(p);
+  return n ? `${span} (${n})` : span;
 };
 
 export function layout() {

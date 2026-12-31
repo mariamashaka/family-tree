@@ -98,5 +98,6 @@ export default {
   "Su"
  ],
  "cropHint": "Drag the photo, zoom with the slider or two fingers: put the face in the circle.",
- "cropAgain": "Crop avatar"
+ "cropAgain": "Crop avatar",
+ "middle": "Middle name (optional)"
 };

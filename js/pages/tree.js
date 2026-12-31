@@ -57,8 +57,9 @@ function draw(center) {
     g.append(s('image', { href: avatarSrc(p, media), x: (W - 64) / 2, y: 8, width: 64, height: 64, preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'circle(50%)', style: avatarSrc(p, media).startsWith('img/') ? 'image-rendering:pixelated' : '' }));
     const label = (txt, y, size, bold) => g.append(s('text', { x: W / 2, y, 'text-anchor': 'middle', 'font-size': size, 'font-weight': bold, fill: '#000' }, txt));
     label(cut(p.name || '?', 14), 90, 16, 700);
-    label(cut(p.surname, 16), 107, 14, 400);
-    label(years(p), 123, 13, 400);
+    label(cut(p.middle, 16), 106, 14, 400);
+    label(cut(p.surname, 16), p.middle ? 122 : 107, 14, 400);
+    label(years(p), p.middle ? 139 : 124, 13, 400);
     g.addEventListener('click', () => location.href = `person.html?id=${p.id}`);
     svg.append(g);
     if (childrenOf(links, p.id).length) {

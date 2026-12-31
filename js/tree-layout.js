@@ -1,6 +1,6 @@
 import { parentsOf, childrenOf, partnersOf } from './relations.js';
 
-export const W = 130, H = 130, GX = 16, GY = 70;
+export const W = 130, H = 146, GX = 16, GY = 70;
 
 // returns positions of everyone connected to focus, one row per generation
 export function place(people, links, focus, closed) {

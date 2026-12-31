@@ -51,7 +51,7 @@ function about() {
   const dead = h('input', { type: 'checkbox', checked: !!p.deceased, onchange: () => death.hidden = !dead.checked });
   const death = h('div', { hidden: !p.deceased }, date('deathDate'), text('deathPlace'));
   return h('div', { className: 'block' },
-    text('name'), text('surname'), field(t('sex'), sex),
+    text('name'), text('middle'), text('surname'), field(t('sex'), sex),
     date('birthDate'), text('birthPlace'), text('lived'), text('job'),
     h('label', {}, dead, t('deceased')), death,
     h('button', { className: 'green', onclick: async () => {
@@ -95,9 +95,9 @@ function relativeForm() {
   const who = h('select', { onchange: () => newBox.hidden = !!who.value },
     h('option', { value: '' }, t('newPerson')),
     data.people.filter(x => x.id !== id).map(x => h('option', { value: x.id }, `${t('existing')}: ${fullName(x)} ${years(x)}`)));
-  const name = h('input'), surname = h('input', { value: p.surname || '' });
+  const name = h('input'), middle = h('input'), surname = h('input', { value: p.surname || '' });
   const sex = h('select', {}, [['', 'unknown'], ['m', 'male'], ['f', 'female']].map(([v, k]) => h('option', { value: v }, t(k))));
-  const newBox = h('div', {}, field(t('name'), name), field(t('surname'), surname), field(t('sex'), sex));
+  const newBox = h('div', {}, field(t('name'), name), field(t('middle'), middle), field(t('surname'), surname), field(t('sex'), sex));
   const extra = h('div');
   const check = (pid, on) => h('label', {}, h('input', { type: 'checkbox', value: pid, checked: on }), fullName(byId(pid)));
   function options() {
@@ -119,7 +119,7 @@ function relativeForm() {
       if (!other) {
         if (!name.value.trim()) { name.focus(); return; }
         other = uid();
-        await put('people', { id: other, name: name.value.trim(), surname: surname.value.trim(), sex: sex.value, stories: [] });
+        await put('people', { id: other, name: name.value.trim(), middle: middle.value.trim(), surname: surname.value.trim(), sex: sex.value, stories: [] });
       }
       const ticked = [...extra.querySelectorAll('input:checked')].map(c => c.value).filter(x => x !== other);
       const r = rel.value;

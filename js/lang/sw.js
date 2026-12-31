@@ -98,5 +98,6 @@ export default {
   "J2"
  ],
  "cropHint": "Sogeza picha kwa kidole, kuza kwa kitelezi au vidole viwili: weka uso ndani ya duara.",
- "cropAgain": "Kata picha kuu"
+ "cropAgain": "Kata picha kuu",
+ "middle": "Jina la kati (si lazima)"
 };
